@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas - Introducción y Herramienta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-blue-500 to-purple-600 min-h-screen">
+    <!-- Header con Navegación -->
+    <header class="bg-white bg-opacity-10 p-4 shadow-lg fixed top-0 w-full z-10">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold text-white">Gestor de Tareas</h1>
+            <nav class="hidden md:flex space-x-4">
+                <a href="#intro" class="text-white hover:text-blue-300 transition">Introducción</a>
+                <a href="#gestor" class="text-white hover:text-blue-300 transition">Gestor</a>
+            </nav>
+            <!-- Menú Móvil -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle md:hidden">
+            <label for="menu-toggle" class="md:hidden text-white cursor-pointer">
+                <span class="iconify" data-icon="mdi:menu"></span>
+            </label>
+            <nav class="menu md:hidden absolute top-full left-0 w-full bg-white bg-opacity-20 p-4 space-y-2">
+                <a href="#intro" class="block text-white hover:text-blue-300 transition">Introducción</a>
+                <a href="#gestor" class="block text-white hover:text-blue-300 transition">Gestor</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección 1: Introducción -->
+    <section id="intro" class="pt-20 pb-16 px-4 min-h-screen flex items-center">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="hero-image mb-8">
+                <img src="Abstract business background with charts graphs and calculator _ Premium AI-generated image.jpg"  
+                     class="w-full max-w-3xl h-auto rounded-lg shadow-lg mx-auto" alt="Fondo de negocio abstracto con gráficos" />
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">La Importancia de Organizar Nuestras Tareas</h2>
+            <p class="text-white text-lg md:text-xl leading-relaxed mb-6">
+                En un mundo lleno de distracciones y responsabilidades, organizar nuestras tareas es clave para lograr nuestros objetivos. 
+                Mantener un gestor de tareas nos ayuda a priorizar actividades, reducir el estrés, mejorar la productividad y evitar olvidos. 
+                Con herramientas simples como esta, puedes visualizar tu progreso, establecer fechas límite y celebrar logros, 
+                transformando el caos en orden y eficiencia. ¡Empieza hoy y toma el control de tu tiempo!
+            </p>
+            <a href="#gestor" class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition text-lg">
+                Ir al Gestor de Tareas
+            </a>
+        </div>
+    </section>
+
+    <!-- Sección 2: Gestor de Tareas -->
+    <section id="gestor" class="pb-16 px-4 min-h-screen">
+        <main class="flex flex-col items-center w-full max-w-6xl mx-auto pt-8">
+            <section class="form-container bg-white bg-opacity-10 p-4 md:p-6 rounded-lg shadow-lg mb-8 w-full">
+                <h2 class="text-xl md:text-2xl font-semibold text-white mb-4">Agregar Nueva Tarea</h2>
+                <form id="task-form" class="space-y-4">
+                    <input type="text" id="task-input" placeholder="Describe tu tarea..." 
+                           class="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white bg-opacity-20 text-white placeholder-white" required>
+                    <input type="date" id="task-date" 
+                           class="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white bg-opacity-20 text-white">
+                    <button type="submit" 
+                            class="w-full bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition text-sm md:text-base">
+                            Agregar Tarea
+                    </button>
+                </form>
+            </section>
+
+            <!-- Elementos de Audio para Multimedia -->
+            <audio id="add-sound" preload="auto">
+                <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+            </audio>
+            <audio id="complete-sound" preload="auto">
+                <source src="https://www.soundjay.com/buttons/beep-07.wav" type="audio/wav">
+            </audio>
+            <audio id="delete-sound" preload="auto">
+                <source src="https://www.soundjay.com/misc/sounds/buzzer-01.wav" type="audio/wav">
+            </audio>
+
+            <section class="task-list mt-8 w-full">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-4">
+                    <h2 class="text-xl md:text-2xl font-semibold text-white mb-2 md:mb-0">Lista de Tareas</h2>
+                    <input type="text" id="search-input" placeholder="Buscar tareas..." 
+                           class="px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white bg-opacity-20 text-white placeholder-white w-full md:w-auto">
+                </div>
+                
+                <!-- Tabla Responsiva -->
+                <div class="overflow-x-auto bg-white bg-opacity-10 rounded-lg shadow-lg">
+                    <table class="w-full text-white text-sm md:text-base">
+                        <thead>
+                            <tr class="bg-white bg-opacity-20">
+                                <th class="px-2 md:px-4 py-2 text-left cursor-pointer">Título <span class="iconify" data-icon="mdi:sort"></span></th>
+                                <th class="px-2 md:px-4 py-2 text-left cursor-pointer hidden md:table-cell">Fecha <span class="iconify" data-icon="mdi:sort"></span></th>
+                                <th class="px-2 md:px-4 py-2 text-left hidden md:table-cell">Estado</th>
+                                <th class="px-2 md:px-4 py-2 text-left">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="task-table-body">
+                            <!-- Tareas se renderizan aquí -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="empty-message" class="text-white mt-4 text-center text-sm md:text-base">
+                    No hay tareas pendientes. ¡Agrega una!
+                </div>
+                
+                <!-- Paginación Responsiva -->
+                <div class="flex flex-col md:flex-row justify-center items-center mt-4 space-y-2 md:space-y-0 md:space-x-2">
+                    <button id="prev-page" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50 w-full md:w-auto">Anterior</button>
+                    <span id="page-info" class="text-white text-sm md:text-base">Página 1 de 1</span>
+                    <button id="next-page" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 disabled:opacity-50 w-full md:w-auto">Siguiente</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-8 text-white text-sm md:text-base">
+            <p>Avance Proyecto</p>
+            <p>UNIVERSIDAD TECNOLOGICA DEL PERU</p>
+        </footer>
+    </section>
+
+    <script>
+        // [El JavaScript del gestor permanece igual]
+        const taskForm = document.getElementById('task-form');
+        const taskInput = document.getElementById('task-input');
+        const taskDate = document.getElementById('task-date');
+        const taskTableBody = document.getElementById('task-table-body');
+        const emptyMessage = document.getElementById('empty-message');
+        const searchInput = document.getElementById('search-input');
+        const prevPageBtn = document.getElementById('prev-page');
+        const nextPageBtn = document.getElementById('next-page');
+        const pageInfo = document.getElementById('page-info');
+        
+        // Sonidos
+        const addSound = document.getElementById('add-sound');
+        const completeSound = document.getElementById('complete-sound');
+        const deleteSound = document.getElementById('delete-sound');
+        
+        // Variables globales
+        let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+        let currentPage = 1;
+        const itemsPerPage = 5;
+        let sortColumn = -1;
+        let sortDirection = 1;
+        let filteredTasks = tasks;
+
+        // Función para reproducir sonido
+        function playSound(soundElement) {
+            if (soundElement) {
+                soundElement.currentTime = 0;
+                soundElement.play().catch(err => console.log('Error sonido:', err));
+            }
+        }
+
+        // Guardar en localStorage
+        function saveTasks() {
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        // Renderizar tareas en tabla
+        function renderTasks() {
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const currentTasks = filteredTasks.slice(start, end);
+            
+            taskTableBody.innerHTML = '';
+            emptyMessage.style.display = filteredTasks.length ? 'none' : 'block';
+
+            currentTasks.forEach((task, index) => {
+                const row = document.createElement('tr');
+                row.className = 'bg-white bg-opacity-10 hover:bg-opacity-20 transition';
+                
+                const titleCell = document.createElement('td');
+                titleCell.className = 'px-2 md:px-4 py-2';
+                const titleSpan = document.createElement('span');
+                titleSpan.textContent = task.text;
+                if (task.completed) titleSpan.style.textDecoration = 'line-through';
+                titleCell.appendChild(titleSpan);
+                
+                const dateCell = document.createElement('td');
+                dateCell.className = 'px-2 md:px-4 py-2 hidden md:table-cell';
+                dateCell.textContent = task.date ? task.date : '-';
+                
+                const statusCell = document.createElement('td');
+                statusCell.className = 'px-2 md:px-4 py-2 hidden md:table-cell';
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.checked = task.completed;
+                checkbox.onchange = () => toggleComplete(tasks.indexOf(task));
+                statusCell.appendChild(checkbox);
+                
+                const actionsCell = document.createElement('td');
+                actionsCell.className = 'px-2 md:px-4 py-2 flex flex-col md:flex-row space-y-1 md:space-y-0 md:space-x-2';
+                
+                const completeBtn = document.createElement('button');
+                completeBtn.innerHTML = '<span class="iconify" data-icon="mdi:check-circle"></span>';
+                completeBtn.className = 'bg-green-500 text-white px-2 md:px-3 py-1 rounded hover:bg-green-600 transition text-xs md:text-sm';
+                completeBtn.onclick = () => toggleComplete(tasks.indexOf(task));
+                
+                const editBtn = document.createElement('button');
+                editBtn.innerHTML = '<span class="iconify" data-icon="mdi:pencil"></span>';
+                editBtn.className = 'bg-yellow-500 text-white px-2 md:px-3 py-1 rounded hover:bg-yellow-600 transition text-xs md:text-sm';
+                editBtn.onclick = () => editTask(tasks.indexOf(task));
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.innerHTML = '<span class="iconify" data-icon="mdi:delete"></span>';
+                deleteBtn.className = 'bg-red-500 text-white px-2 md:px-3 py-1 rounded hover:bg-red-600 transition text-xs md:text-sm';
+                deleteBtn.onclick = () => deleteTask(tasks.indexOf(task));
+                
+                actionsCell.appendChild(completeBtn);
+                actionsCell.appendChild(editBtn);
+                actionsCell.appendChild(deleteBtn);
+                
+                row.appendChild(titleCell);
+                row.appendChild(dateCell);
+                row.appendChild(statusCell);
+                row.appendChild(actionsCell);
+                taskTableBody.appendChild(row);
+            });
+            
+            updatePagination();
+        }
+
+        // Agregar tarea
+        function addTask(text, date) {
+            if (text) {
+                tasks.push({ text, date, completed: false });
+                saveTasks();
+                filterTasks(searchInput.value);
+                playSound(addSound);
+            }
+        }
+
+        // Toggle completar
+        function toggleComplete(index) {
+            tasks[index].completed = !tasks[index].completed;
+            saveTasks();
+            filterTasks(searchInput.value);
+            playSound(completeSound);
+        }
+
+        // Editar tarea
+        function editTask(index) {
+            const newText = prompt('Editar tarea:', tasks[index].text);
+            if (newText) {
+                tasks[index].text = newText;
+                saveTasks();
+                filterTasks(searchInput.value);
+            }
+        }
+
+        // Eliminar tarea
+        function deleteTask(index) {
+            if (confirm('¿Eliminar tarea?')) {
+                tasks.splice(index, 1);
+                saveTasks();
+                filterTasks(searchInput.value);
+                playSound(deleteSound);
+            }
+        }
+
+        // Filtrar tareas
+        function filterTasks(searchTerm) {
+            if (!searchTerm) {
+                filteredTasks = tasks;
+            } else {
+                const term = searchTerm.toLowerCase();
+                filteredTasks = tasks.filter(task => task.text.toLowerCase().includes(term));
+            }
+            currentPage = 1;
+            renderTasks();
+        }
+
+        // Ordenar tabla
+        function sortTable(column) {
+            if (sortColumn === column) {
+                sortDirection *= -1;
+            } else {
+                sortColumn = column;
+                sortDirection = 1;
+            }
+            
+            filteredTasks.sort((a, b) => {
+                let valA, valB;
+                if (column === 0) {
+                    valA = a.text.toLowerCase();
+                    valB = b.text.toLowerCase();
+                } else if (column === 1) {
+                    valA = a.date || '';
+                    valB = b.date || '';
+                }
+                if (valA < valB) return -sortDirection;
+                if (valA > valB) return sortDirection;
+                return 0;
+            });
+            
+            renderTasks();
+        }
+
+        // Actualizar paginación
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredTasks.length / itemsPerPage);
+            pageInfo.textContent = `Página ${currentPage} de ${totalPages || 1}`;
+            prevPageBtn.disabled = currentPage === 1;
+            nextPageBtn.disabled = currentPage === totalPages || totalPages === 0;
+        }
+
+        // Cambiar página
+        function changePage(delta) {
+            const totalPages = Math.ceil(filteredTasks.length / itemsPerPage);
+            const newPage = currentPage + delta;
+            if (newPage >= 1 && newPage <= totalPages) {
+                currentPage = newPage;
+                renderTasks();
+            }
+        }
+
+        // Event listeners
+        taskForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            addTask(taskInput.value, taskDate.value);
+            taskInput.value = '';
+            taskDate.value = '';
+        });
+
+        searchInput.addEventListener('input', () => filterTasks(searchInput.value));
+        prevPageBtn.addEventListener('click', () => changePage(-1));
+        nextPageBtn.addEventListener('click', () => changePage(1));
+
+        // Inicializar con tareas de ejemplo si no hay en localStorage
+        if (tasks.length === 0) {
+            tasks = [
+                { text: "Presentar avance de proyecto", date: "2025-09-14", completed: false },
+                { text: "Revisar correos", date: "", completed: true }
+            ];
+            saveTasks();
+        }
+        filterTasks('');
+    </script>
+</body>
+</html>
